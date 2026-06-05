@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 6: An toàn & Liêm chính học thuật | Nguyễn Phương Linh</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        'fun-pink': '#ec4899',
+                        'fun-pink-dark': '#be185d',
+                        'fun-pink-darker': '#1e0811',
+                        'fun-gray': '#94a3b8',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0a0a0f; }
+        .letter-bounce { display: inline-block; transition: all 0.3s ease; }
+        .letter-bounce:hover { color: #ec4899; transform: translateY(-5px); }
+        .glass-card {
+            background-color: rgba(17, 18, 24, 0.45);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="text-white font-sans antialiased overflow-x-hidden selection:bg-fun-pink selection:text-white">
+
+    <!-- NAV -->
+    <header class="fixed top-0 left-0 right-0 w-full z-45 bg-[#0a0a0f]/90 backdrop-blur-md border-b border-zinc-900 py-4 px-6 md:px-10 flex items-center justify-between">
+        <a href="index.html" class="flex items-center space-x-2 font-display font-extrabold text-lg tracking-tighter">
+            <svg class="w-8 h-8 mr-1 text-fun-pink hover:rotate-[360deg] hover:scale-90 transition-transform duration-700 ease-out" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="8" stroke-dasharray="100 40" />
+                <circle cx="50" cy="50" r="20" fill="currentColor" />
+            </svg>
+            <span class="flex tracking-tight">
+                <span class="letter-bounce">P</span><span class="letter-bounce">h</span><span class="letter-bounce">ư</span><span class="letter-bounce">ơ</span><span class="letter-bounce">n</span><span class="letter-bounce">g</span>
+                <span class="letter-bounce text-fun-pink">L</span><span class="letter-bounce text-fun-pink">i</span><span class="letter-bounce text-fun-pink">n</span><span class="letter-bounce text-fun-pink">h</span>
+            </span>
+        </a>
+        <ul class="flex items-center space-x-6 text-xs font-mono tracking-wider uppercase font-semibold text-zinc-400">
+            <li><a href="index.html#gioi-thieu" class="hover:text-white transition-colors">Giới thiệu</a></li>
+            <li><a href="index.html#du-an" class="hover:text-white transition-colors">Dự án</a></li>
+            <li><a href="index.html#tong-ket" class="hover:text-white transition-colors">Tổng kết</a></li>
+        </ul>
+    </header>
+
+    <main class="w-full max-w-[800px] mx-auto px-6 pt-28 pb-24 text-left">
+        
+        <!-- Back link -->
+        <a href="index.html#du-an" class="inline-flex items-center text-fun-pink hover:text-white hover:underline mb-6 font-mono text-xs transition-colors">
+            <i class="fa-solid fa-arrow-left-long mr-2"></i> Quay lại danh sách bài tập
+        </a>
+
+        <!-- Header -->
+        <div class="space-y-4 mb-8">
+            <span class="font-mono text-xs text-zinc-550 block uppercase">BÀI 06 &middot; Bài tập 4 &ndash; Mục 6.4</span>
+            <div class="flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono border border-zinc-800 bg-[#111218]/45 w-fit">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Liêm chính học thuật môi trường số
+            </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight text-white">Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h1>
+        </div>
+
+        <!-- Main Card Details -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+            <div class="space-y-4 text-xs sm:text-sm text-zinc-350 leading-relaxed font-light">
+                <h4 class="font-display font-bold text-white text-base">Thực hành lập trình thuật toán C++ có trách nhiệm</h4>
+                <p><b>Nhiệm vụ học tập:</b> Triển khai cấu trúc dữ liệu Singly Linked List (Danh sách liên kết đơn) trong C++.</p>
+                <p><b>Quy trình làm chủ công cụ AI:</b> Yêu cầu AI viết code thô. Phát hiện AI bỏ sót trường hợp danh sách rỗng (head là NULL) khi thực hiện xóa node. Tôi đã tự tay bổ sung câu lệnh bảo vệ <code>if (head == nullptr)</code> để tránh crash hệ thống và đóng gói cấu trúc mã nguồn thành một Class OOP chuyên nghiệp.</p>
+                
+                <h5 class="font-semibold text-white mt-4 text-xs sm:text-sm">Trích đoạn mã nguồn C++ OOP đã được tối ưu hóa:</h5>
+                
+                <div class="font-mono text-[10px] bg-zinc-950 p-4 rounded-xl border border-zinc-900 overflow-x-auto text-zinc-400 text-left select-text">
+<pre><span class="text-zinc-650">// Node structure</span>
+<span class="text-fun-pink">struct</span> Node {
+    <span class="text-sky-400">int</span> data;
+    Node* next;
+};
+
+<span class="text-zinc-650">// Class wrapping singly linked list (Optimized by Linh)</span>
+<span class="text-fun-pink">class</span> SinglyLinkedList {
+<span class="text-fun-pink">private</span>:
+    Node* head;
+<span class="text-fun-pink">public</span>:
+    SinglyLinkedList() : head(<span class="text-amber-500">nullptr</span>) {}
+    
+    <span class="text-zinc-650">// Fixed null-check logic to prevent system crash</span>
+    <span class="text-sky-400">void</span> deleteNode() {
+        <span class="text-fun-pink">if</span> (head == <span class="text-amber-500">nullptr</span>) { 
+            std::cout << <span class="text-emerald-500">"Danh sach rong. Khong the xoa!\\n"</span>;
+            <span class="text-fun-pink">return</span>; 
+        }
+        Node* temp = head;
+        head = head->next;
+        <span class="text-fun-pink">delete</span> temp; // Avoid memory leak
+    }
+};</pre>
+                </div>
+            </div>
+
+            
+        
+            <!-- Footer actions -->
+            <div class="flex flex-col sm:flex-row justify-between items-center pt-6 border-t border-zinc-900/60 gap-4 text-xs">
+                <span class="text-zinc-500 font-mono"><i class="fa-solid fa-file-pdf mr-1 text-red-500"></i> Sản phẩm đính kèm: bài 6.pdf</span>
+                <a href="b%C3%A0i%206.pdf" download class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 text-white font-semibold transition-colors">
+                    Tải về báo cáo PDF <i class="fa-solid fa-download ml-2 text-xs"></i>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-zinc-900 bg-[#07070b] py-8 text-center text-xs text-zinc-500 font-mono">
+        &copy; 2026 Nguyễn Phương Linh. UET - Đại học Quốc gia Hà Nội.
+    </footer>
+
+</body>
+</html>

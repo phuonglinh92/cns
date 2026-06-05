@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 3: Viết Prompt hiệu quả | Nguyễn Phương Linh</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        'fun-pink': '#ec4899',
+                        'fun-pink-dark': '#be185d',
+                        'fun-pink-darker': '#1e0811',
+                        'fun-gray': '#94a3b8',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0a0a0f; }
+        .letter-bounce { display: inline-block; transition: all 0.3s ease; }
+        .letter-bounce:hover { color: #ec4899; transform: translateY(-5px); }
+        .glass-card {
+            background-color: rgba(17, 18, 24, 0.45);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="text-white font-sans antialiased overflow-x-hidden selection:bg-fun-pink selection:text-white">
+
+    <!-- NAV -->
+    <header class="fixed top-0 left-0 right-0 w-full z-45 bg-[#0a0a0f]/90 backdrop-blur-md border-b border-zinc-900 py-4 px-6 md:px-10 flex items-center justify-between">
+        <a href="index.html" class="flex items-center space-x-2 font-display font-extrabold text-lg tracking-tighter">
+            <svg class="w-8 h-8 mr-1 text-fun-pink hover:rotate-[360deg] hover:scale-90 transition-transform duration-700 ease-out" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="8" stroke-dasharray="100 40" />
+                <circle cx="50" cy="50" r="20" fill="currentColor" />
+            </svg>
+            <span class="flex tracking-tight">
+                <span class="letter-bounce">P</span><span class="letter-bounce">h</span><span class="letter-bounce">ư</span><span class="letter-bounce">ơ</span><span class="letter-bounce">n</span><span class="letter-bounce">g</span>
+                <span class="letter-bounce text-fun-pink">L</span><span class="letter-bounce text-fun-pink">i</span><span class="letter-bounce text-fun-pink">n</span><span class="letter-bounce text-fun-pink">h</span>
+            </span>
+        </a>
+        <ul class="flex items-center space-x-6 text-xs font-mono tracking-wider uppercase font-semibold text-zinc-400">
+            <li><a href="index.html#gioi-thieu" class="hover:text-white transition-colors">Giới thiệu</a></li>
+            <li><a href="index.html#du-an" class="hover:text-white transition-colors">Dự án</a></li>
+            <li><a href="index.html#tong-ket" class="hover:text-white transition-colors">Tổng kết</a></li>
+        </ul>
+    </header>
+
+    <main class="w-full max-w-[800px] mx-auto px-6 pt-28 pb-24 text-left">
+        
+        <!-- Back link -->
+        <a href="index.html#du-an" class="inline-flex items-center text-fun-pink hover:text-white hover:underline mb-6 font-mono text-xs transition-colors">
+            <i class="fa-solid fa-arrow-left-long mr-2"></i> Quay lại danh sách bài tập
+        </a>
+
+        <!-- Header -->
+        <div class="space-y-4 mb-8">
+            <span class="font-mono text-xs text-zinc-550 block uppercase">BÀI 03 &middot; Bài tập 2 &ndash; Mục 3.4</span>
+            <div class="flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono border border-zinc-800 bg-[#111218]/45 w-fit">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> Tổng quan về trí tuệ nhân tạo
+            </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight text-white">Viết Prompt hiệu quả cho các tác vụ học tập</h1>
+        </div>
+
+        <!-- Main Card Details -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+            <div class="space-y-4 text-xs sm:text-sm text-zinc-350 leading-relaxed font-light">
+                <h4 class="font-display font-bold text-white text-base">Học thuyết câu lệnh có cấu trúc (C-C-R-F)</h4>
+                <p>Để đạt hiệu quả tối ưu khi tương tác với LLMs, cần đảm bảo câu lệnh có cấu trúc rõ ràng: <b>Context</b> (Bối cảnh), <b>Constraints</b> (Ràng buộc đầu ra), <b>Role</b> (Đóng vai chuyên gia), và <b>Format</b> (Định dạng trình bày).</p>
+                
+                <h5 class="font-semibold text-white mt-4 text-xs sm:text-sm">Ví dụ thực tế: Tác vụ giải thích cơ chế Proof of Work (PoW) trong Blockchain</h5>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <div class="border border-zinc-850 p-4 rounded-xl bg-zinc-950/45 space-y-2">
+                        <span class="font-mono text-[9px] font-bold text-red-500 uppercase block">1. Phiên bản Prompt Cơ bản</span>
+                        <p class="font-mono text-[11px] text-zinc-400">"Proof of Work là gì?"</p>
+                        <div class="border-t border-zinc-900 pt-2 text-[11px] text-zinc-550 font-light">
+                            <b>Kết quả AI sinh ra:</b> "Proof of Work (PoW) là một thuật toán đồng thuận trong mạng lưới blockchain. Nó yêu cầu các thợ đào giải các bài toán hình học phức tạp..." -> <i>Nhược điểm: Quá học thuật, khô khan, học sinh không chuyên rất khó hình dung.</i>
+                        </div>
+                    </div>
+                    <div class="border border-fun-pink/25 p-4 rounded-xl bg-fun-pink-darker/5 space-y-2 shadow-glow-pink/5">
+                        <span class="font-mono text-[9px] font-bold text-fun-pink uppercase block">2. Phiên bản Prompt Nâng cao (C-C-R-F)</span>
+                        <p class="font-mono text-[11px] text-white">"Đóng vai giáo sư sư phạm, giải thích PoW bằng phương pháp ẩn dụ (analogies). Sử dụng Chain-of-thought: Định nghĩa -> Ẩn dụ -> Ví dụ -> Tóm tắt. Yêu cầu dễ hiểu."</p>
+                        <div class="border-t border-zinc-900 pt-2 text-[11px] text-zinc-300 font-light space-y-1">
+                            <b>Kết quả AI sinh ra:</b>
+                            <p><b>1. Định nghĩa:</b> PoW là cách chống gian lận bằng cách bắt máy tính giải đố tiêu tốn điện năng.</p>
+                            <p><b>2. Ẩn dụ (Vượt rào):</b> Giống như giải chạy marathon vượt 1000 rào cản vật lý. Kẻ gian lận không thể nói dối đã về đích nếu không tiêu hao calo/mồ hôi thật.</p>
+                            <p><b>3. Tóm tắt:</b> Dùng năng lượng thật để bảo vệ giá trị ảo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+        
+            <!-- Footer actions -->
+            <div class="flex flex-col sm:flex-row justify-between items-center pt-6 border-t border-zinc-900/60 gap-4 text-xs">
+                <span class="text-zinc-500 font-mono"><i class="fa-solid fa-file-word mr-1 text-blue-500"></i> Sản phẩm đính kèm: bài 3.docx</span>
+                <a href="b%C3%A0i%203.docx" download class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 text-white font-semibold transition-colors">
+                    Tải về báo cáo Word <i class="fa-solid fa-download ml-2 text-xs"></i>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-zinc-900 bg-[#07070b] py-8 text-center text-xs text-zinc-500 font-mono">
+        &copy; 2026 Nguyễn Phương Linh. UET - Đại học Quốc gia Hà Nội.
+    </footer>
+
+</body>
+</html>
