@@ -30,7 +30,22 @@
         }
     </script>
     <style>
-        body { background-color: #0a0a0f; }
+                body {
+            background: linear-gradient(180deg, #0a0a0f 0%, #0d0e16 35%, #10111d 70%, #0a0a0f 100%);
+            background-attachment: fixed;
+        }
+
+        /* Dotted Grid Pattern Overlay */
+        .bg-grid-pattern {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(rgba(236, 72, 153, 0.04) 1.2px, transparent 1.2px), 
+                radial-gradient(rgba(255, 255, 255, 0.015) 0.8px, transparent 0.8px);
+            background-size: 40px 40px, 20px 20px;
+            pointer-events: none;
+            z-index: -5;
+        }
         .letter-bounce { display: inline-block; transition: all 0.3s ease; }
         .letter-bounce:hover { color: #ec4899; transform: translateY(-5px); }
         .glass-card {
@@ -81,42 +96,76 @@
         <!-- Main Card Details -->
         <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
             <div class="space-y-4 text-xs sm:text-sm text-zinc-350 leading-relaxed font-light">
-                <h4 class="font-display font-bold text-white text-base">Bối cảnh dự án nhóm Lớp UET.A2 (Nhóm 37)</h4>
+                <h4 class="font-display font-bold text-white text-base">Bối cảnh dự án nhóm Lớp K70A-DS2 - UET (Nhóm 37)</h4>
                 <p><b>Đề tài nhóm:</b> "Cẩm nang số hỗ trợ tìm kiếm nhà trọ và lộ trình xe bus cho tân sinh viên khu vực Cầu Giấy".</p>
                 <p><b>Vai trò cá nhân:</b> Nguyễn Phương Linh chịu trách nhiệm chính về mảng thu thập thông tin các tuyến xe bus, điểm dừng và tính toán lộ trình di chuyển tối ưu đến các cụm trường đại học.</p>
                 
+                <h4 class="font-display font-bold text-white text-base pt-4 border-t border-zinc-900">Phân tích hiệu quả của các công cụ số cộng tác nhóm</h4>
+                <ul class="list-disc pl-5 space-y-2 text-zinc-400">
+                    <li><b>Trello (Quản lý tiến độ):</b> Thay thế cho các danh sách việc cần làm phẳng thông thường bằng sơ đồ luồng công việc (Pipeline) trực quan, giúp phân công rõ ràng và kiểm soát deadline của từng thành viên.</li>
+                    <li><b>Google Docs & Drive (Lưu trữ & Đồng soạn thảo):</b> Nơi lưu trữ tài liệu thô và mã nguồn. Docs cho phép đồng soạn thảo báo cáo cùng lúc, theo dõi lịch sử chỉnh sửa thời gian thực, tránh lộn xộn phiên bản.</li>
+                    <li><b>Zalo (Giao tiếp nhanh):</b> Kênh thông báo tức thời, cập nhật phản hồi nhanh chóng và xử lý khẩn cấp các vấn đề phát sinh trực tiếp trên thiết bị di động.</li>
+                </ul>
+
                 <h4 class="font-display font-bold text-white text-base pt-4 border-t border-zinc-900">Quy trình cộng tác và quản lý tiến độ bằng Trello</h4>
-                <p>Để đảm bảo luồng công việc diễn ra nhịp nhàng, nhóm đã thiết lập bảng quản trị Kanban trực quan trên Trello:</p>
+                <p>Nhóm đã thiết lập bảng quản trị Kanban trực quan trên Trello để theo dõi các đầu việc chi tiết:</p>
                 
                 <!-- Mock Trello Kanban Board -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-sans">
-                    <div class="border border-zinc-850 p-3.5 rounded-xl bg-zinc-950/45 space-y-2">
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2 text-xs font-sans">
+                    <div class="border border-zinc-850 p-3 rounded-xl bg-zinc-950/45 space-y-2">
                         <h5 class="font-mono font-bold text-[9px] text-red-500 uppercase border-b border-zinc-900 pb-1.5 flex items-center">
                             <span class="w-1.5 h-1.5 rounded-full bg-red-500 mr-1.5"></span> Cần làm (To-Do)
                         </h5>
-                        <div class="bg-zinc-900/60 p-2.5 rounded border border-zinc-800 text-zinc-400 text-[10px]">
+                        <div class="bg-zinc-900/60 p-2 rounded border border-zinc-800 text-zinc-400 text-[10px]">
                             Tổng hợp các phần viết của thành viên thành báo cáo hoàn thiện
                         </div>
                     </div>
-                    <div class="border border-zinc-850 p-3.5 rounded-xl bg-zinc-950/45 space-y-2">
+                    <div class="border border-zinc-850 p-3 rounded-xl bg-zinc-950/45 space-y-2">
                         <h5 class="font-mono font-bold text-[9px] text-fun-pink uppercase border-b border-zinc-900 pb-1.5 flex items-center">
                             <span class="w-1.5 h-1.5 rounded-full bg-fun-pink mr-1.5"></span> Đang làm (Doing)
                         </h5>
-                        <div class="bg-zinc-900/60 p-2.5 rounded border border-zinc-800 text-zinc-400 text-[10px]">
-                            Kiểm chứng thông tin, rà soát phản hồi từ các bạn
+                        <div class="bg-zinc-900/60 p-2 rounded border border-zinc-800 text-zinc-400 text-[10px]">
+                            Kiểm chứng thông tin lộ trình, rà soát phản hồi thực địa
                         </div>
                     </div>
-                    <div class="border border-fun-pink/10 p-3.5 rounded-xl bg-fun-pink-darker/5 space-y-2 shadow-glow-pink/5">
+                    <div class="border border-zinc-850 p-3 rounded-xl bg-zinc-950/45 space-y-2">
+                        <h5 class="font-mono font-bold text-[9px] text-blue-500 uppercase border-b border-zinc-900 pb-1.5 flex items-center">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mr-1.5"></span> Đợi phản hồi
+                        </h5>
+                        <div class="bg-zinc-900/60 p-2 rounded border border-zinc-800 text-zinc-400 text-[10px]">
+                            Đợi giảng viên góp ý về đề cương thiết kế giao diện
+                        </div>
+                    </div>
+                    <div class="border border-fun-pink/10 p-3 rounded-xl bg-fun-pink-darker/5 space-y-2 shadow-glow-pink/5">
                         <h5 class="font-mono font-bold text-[9px] text-emerald-500 uppercase border-b border-zinc-900 pb-1.5 flex items-center">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span> Hoàn thành (Done)
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span> Hoàn thành
                         </h5>
                         <div class="bg-zinc-900/35 p-2 rounded border border-zinc-800/80 text-zinc-500 line-through text-[10px] mb-1">
-                            Khảo sát các khu nhà trọ thực tế
+                            Khảo sát các khu nhà trọ thực tế khu vực Cầu Giấy
                         </div>
                         <div class="bg-fun-pink/5 p-2 rounded border border-fun-pink/20 text-white text-[10px]">
                             <span class="text-[8px] text-fun-pink font-bold uppercase block mb-1">Phương Linh</span>
-                            Thu thập thông tin tuyến xe bus, điểm dừng và lộ trình tối ưu
+                            Thu thập thông tin các tuyến bus và tối ưu hóa lộ trình di chuyển
                         </div>
+                    </div>
+                </div>
+
+                <h4 class="font-display font-bold text-white text-base pt-4 border-t border-zinc-900">Thách thức trong làm việc nhóm và giải pháp xử lý quy trình</h4>
+                <div class="space-y-3 pt-2">
+                    <div class="border border-zinc-900 p-3.5 rounded-xl bg-zinc-950/30">
+                        <span class="text-white font-semibold text-xs block">Thử thách 1 (Zalo - Trôi tin nhắn và hết hạn file)</span>
+                        <p class="text-zinc-400 text-xs mt-1">Zalo tự động xóa file sau một thời gian và các tin nhắn quan trọng dễ bị trôi bởi các cuộc trò chuyện thường nhật.</p>
+                        <p class="text-fun-pink text-xs mt-1.5"><b>&rarr; Giải pháp:</b> Sử dụng tính năng "Ghim tin nhắn" cho các deadline cốt lõi. Dùng tính năng "Ghi chú" (Note) để lưu trữ cố định liên kết Drive và bảng Trello của nhóm.</p>
+                    </div>
+                    <div class="border border-zinc-900 p-3.5 rounded-xl bg-zinc-950/30">
+                        <span class="text-white font-semibold text-xs block">Thử thách 2 (Trello - Tính tự giác của thành viên)</span>
+                        <p class="text-zinc-400 text-xs mt-1">Trello chỉ hiệu quả khi các thành viên chủ động cập nhật trạng thái thẻ. Khi làm xong mà không kéo thẻ, tiến độ thực tế sẽ bị hiểu sai.</p>
+                        <p class="text-fun-pink text-xs mt-1.5"><b>&rarr; Giải pháp:</b> Xây dựng thói quen đồng bộ: Ngay sau khi họp thảo luận trên Zalo, cả nhóm dành ra 2 phút để cập nhật đồng bộ các Task tương ứng trên Trello.</p>
+                    </div>
+                    <div class="border border-zinc-900 p-3.5 rounded-xl bg-zinc-950/30">
+                        <span class="text-white font-semibold text-xs block">Thử thách 3 (Google Docs - Xung đột nội dung)</span>
+                        <p class="text-zinc-400 text-xs mt-1">Nhiều người cùng viết báo cáo tại một thời điểm dễ gây chồng chéo ý tưởng hoặc lệch định dạng font chữ.</p>
+                        <p class="text-fun-pink text-xs mt-1.5"><b>&rarr; Giải pháp:</b> Phân chia khu vực soạn thảo rõ ràng cho từng thành viên và yêu cầu sử dụng tính năng "Suggesting" (Đề xuất) khi muốn chỉnh sửa phần của người khác.</p>
                     </div>
                 </div>
 

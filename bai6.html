@@ -30,7 +30,22 @@
         }
     </script>
     <style>
-        body { background-color: #0a0a0f; }
+                body {
+            background: linear-gradient(180deg, #0a0a0f 0%, #0d0e16 35%, #10111d 70%, #0a0a0f 100%);
+            background-attachment: fixed;
+        }
+
+        /* Dotted Grid Pattern Overlay */
+        .bg-grid-pattern {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(rgba(236, 72, 153, 0.04) 1.2px, transparent 1.2px), 
+                radial-gradient(rgba(255, 255, 255, 0.015) 0.8px, transparent 0.8px);
+            background-size: 40px 40px, 20px 20px;
+            pointer-events: none;
+            z-index: -5;
+        }
         .letter-bounce { display: inline-block; transition: all 0.3s ease; }
         .letter-bounce:hover { color: #ec4899; transform: translateY(-5px); }
         .glass-card {
@@ -81,14 +96,31 @@
         <!-- Main Card Details -->
         <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
             <div class="space-y-4 text-xs sm:text-sm text-zinc-350 leading-relaxed font-light">
-                <h4 class="font-display font-bold text-white text-base">Thực hành lập trình thuật toán C++ có trách nhiệm</h4>
-                <p><b>Nhiệm vụ học tập:</b> Triển khai cấu trúc dữ liệu Singly Linked List (Danh sách liên kết đơn) trong C++.</p>
-                <p><b>Quy trình làm chủ công cụ AI:</b> Yêu cầu AI viết code thô. Phát hiện AI bỏ sót trường hợp danh sách rỗng (head là NULL) khi thực hiện xóa node. Tôi đã tự tay bổ sung câu lệnh bảo vệ <code>if (head == nullptr)</code> để tránh crash hệ thống và đóng gói cấu trúc mã nguồn thành một Class OOP chuyên nghiệp.</p>
-                
-                <h5 class="font-semibold text-white mt-4 text-xs sm:text-sm">Trích đoạn mã nguồn C++ OOP đã được tối ưu hóa:</h5>
-                
+                <h4 class="font-display font-bold text-white text-base">So sánh chính sách sử dụng AI giữa các trường Đại học</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div class="border border-zinc-900 p-4 rounded-xl bg-zinc-950/30">
+                        <span class="text-fun-pink font-semibold text-xs block">Đại học tại Việt Nam (VNU, HUST)</span>
+                        <p class="text-zinc-450 text-[11px] mt-1.5 leading-relaxed">Thái độ thận trọng và thích nghi. Tập trung ngăn chặn gian lận học thuật qua các phần mềm chống đạo văn truyền thống như Turnitin, DoIT. Quy định trích dẫn AI còn chung chung. Mục tiêu là đảm bảo sinh viên vững kiến thức nền tảng trước khi sử dụng các công cụ trợ lý AI.</p>
+                    </div>
+                    <div class="border border-zinc-900 p-4 rounded-xl bg-zinc-950/30">
+                        <span class="text-fun-pink font-semibold text-xs block">Đại học Quốc tế (Mỹ, Úc, Châu Âu)</span>
+                        <p class="text-zinc-450 text-[11px] mt-1.5 leading-relaxed">Thái độ cởi mở và tích hợp. Đưa AI thành một kỹ năng bắt buộc (AI Literacy). Đã chuẩn hóa quy trình trích dẫn AI rõ ràng (APA 7th, MLA 9th). Thay đổi hình thức đánh giá sang vấn đáp hoặc viết tại lớp nhiều hơn, đầu tư các hệ thống AI-Detector hiện đại.</p>
+                    </div>
+                </div>
+
+                <h4 class="font-display font-bold text-white text-base pt-4 border-t border-zinc-900">Thực hành lập trình và kiểm chứng có trách nhiệm (C++)</h4>
+                <p><b>Quy trình làm chủ công cụ AI:</b></p>
+                <ol class="list-decimal pl-5 space-y-2 text-zinc-400 text-xs font-light">
+                    <li><b>Yêu cầu so sánh:</b> Yêu cầu AI so sánh cơ chế quản lý bộ nhớ của Linked List trong C++ (pointers, new, delete) với List động tự động co giãn trong Python.</li>
+                    <li><b>Yêu cầu sinh mã:</b> Đề xuất AI viết mã nguồn C++ triển khai các hàm cơ bản: Thêm node vào đầu, Duyệt và Giải phóng bộ nhớ.</li>
+                    <li><b>Phát hiện lỗi và gỡ lỗi thủ công:</b> Mã nguồn AI cung cấp sử dụng con trỏ thô (Raw Pointers) và quên kiểm tra trường hợp danh sách rỗng khi xóa node, khiến chương trình dễ bị crash. Tôi đã tối ưu bằng cách thêm kiểm tra <code>if (head == nullptr)</code> và bọc tất cả vào cấu trúc lớp (Class OOP) hướng đối tượng để tăng tính đóng gói (Encapsulation).</li>
+                </ol>
+
+                <h5 class="font-semibold text-white mt-4 text-xs sm:text-sm">Mã nguồn C++ Singly Linked List OOP đã được tối ưu hóa:</h5>
                 <div class="font-mono text-[10px] bg-zinc-950 p-4 rounded-xl border border-zinc-900 overflow-x-auto text-zinc-400 text-left select-text">
-<pre><span class="text-zinc-650">// Node structure</span>
+<pre><span class="text-zinc-650">#include &lt;iostream&gt;</span>
+
+<span class="text-zinc-650">// Node structure</span>
 <span class="text-fun-pink">struct</span> Node {
     <span class="text-sky-400">int</span> data;
     Node* next;
@@ -100,18 +132,115 @@
     Node* head;
 <span class="text-fun-pink">public</span>:
     SinglyLinkedList() : head(<span class="text-amber-500">nullptr</span>) {}
-    
+
+    <span class="text-zinc-650">// Destructor to clean up memory (Avoid memory leaks)</span>
+    ~SinglyLinkedList() {
+        <span class="text-fun-pink">while</span> (head != <span class="text-amber-500">nullptr</span>) {
+            Node* temp = head;
+            head = head->next;
+            <span class="text-fun-pink">delete</span> temp;
+        }
+    }
+
+    <span class="text-zinc-650">// Insert node at head</span>
+    <span class="text-sky-400">void</span> insertHead(<span class="text-sky-400">int</span> value) {
+        Node* newNode = <span class="text-fun-pink">new</span> Node();
+        newNode->data = value;
+        newNode->next = head;
+        head = newNode;
+    }
+
     <span class="text-zinc-650">// Fixed null-check logic to prevent system crash</span>
     <span class="text-sky-400">void</span> deleteNode() {
         <span class="text-fun-pink">if</span> (head == <span class="text-amber-500">nullptr</span>) { 
-            std::cout << <span class="text-emerald-500">"Danh sach rong. Khong the xoa!\\n"</span>;
+            std::cout &lt;&lt; <span class="text-emerald-500">"Danh sach rong. Khong the xoa!\n"</span>;
             <span class="text-fun-pink">return</span>; 
         }
         Node* temp = head;
         head = head->next;
-        <span class="text-fun-pink">delete</span> temp; // Avoid memory leak
+        <span class="text-fun-pink">delete</span> temp;
+    }
+
+    <span class="text-zinc-650">// Display list elements</span>
+    <span class="text-sky-400">void</span> display() {
+        Node* temp = head;
+        <span class="text-fun-pink">if</span> (temp == <span class="text-amber-500">nullptr</span>) {
+            std::cout &lt;&lt; <span class="text-emerald-500">"Danh sach rong.\n"</span>;
+            <span class="text-fun-pink">return</span>;
+        }
+        <span class="text-fun-pink">while</span> (temp != <span class="text-amber-500">nullptr</span>) {
+            std::cout &lt;&lt; temp->data &lt;&lt; <span class="text-emerald-500">" -> "</span>;
+            temp = temp->next;
+        }
+        std::cout &lt;&lt; <span class="text-emerald-500">"NULL\n"</span>;
     }
 };</pre>
+                </div>
+
+                <h4 class="font-display font-bold text-white text-base pt-4 border-t border-zinc-900">Bộ nguyên tắc cá nhân "6 Chuẩn mực Tự thân" tại UET</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <div class="border border-zinc-900 p-4 rounded-xl bg-zinc-950/30 flex items-start space-x-3">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-fun-pink/10 border border-fun-pink/20 flex items-center justify-center text-fun-pink text-xs font-bold font-mono">
+                            1
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-white font-semibold text-xs block">Minh bạch (Transparency)</span>
+                            <p class="text-zinc-300 text-[11px] leading-relaxed font-light">Luôn khai báo trung thực mức độ can thiệp của AI trong bài tập, không che giấu giảng viên.</p>
+                        </div>
+                    </div>
+                    <div class="border border-zinc-900 p-4 rounded-xl bg-zinc-950/30 flex items-start space-x-3">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-fun-pink/10 border border-fun-pink/20 flex items-center justify-center text-fun-pink text-xs font-bold font-mono">
+                            2
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-white font-semibold text-xs block">Kiểm chứng (Verification)</span>
+                            <p class="text-zinc-300 text-[11px] leading-relaxed font-light">Mọi dòng code hay dữ liệu từ AI đều được kiểm tra lại độc lập thông qua biên dịch và tài liệu chính thống.</p>
+                        </div>
+                    </div>
+                    <div class="border border-zinc-900 p-4 rounded-xl bg-zinc-950/30 flex items-start space-x-3">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-fun-pink/10 border border-fun-pink/20 flex items-center justify-center text-fun-pink text-xs font-bold font-mono">
+                            3
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-white font-semibold text-xs block">Tư duy độc lập (Critical Thinking)</span>
+                            <p class="text-zinc-300 text-[11px] leading-relaxed font-light">AI chỉ đóng vai trò trợ lý, quyền quyết định giải thuật và cấu trúc chương trình cuối cùng thuộc về người học.</p>
+                        </div>
+                    </div>
+                    <div class="border border-zinc-900 p-4 rounded-xl bg-zinc-950/30 flex items-start space-x-3">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-fun-pink/10 border border-fun-pink/20 flex items-center justify-center text-fun-pink text-xs font-bold font-mono">
+                            4
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-white font-semibold text-xs block">Ưu tiên Học tập (Learning-First)</span>
+                            <p class="text-zinc-300 text-[11px] leading-relaxed font-light">Dùng AI để giải thích bản chất kiến thức, tuyệt đối không dùng AI sao chép đối phó bài tập.</p>
+                        </div>
+                    </div>
+                    <div class="border border-zinc-900 p-4 rounded-xl bg-zinc-950/30 flex items-start space-x-3">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-fun-pink/10 border border-fun-pink/20 flex items-center justify-center text-fun-pink text-xs font-bold font-mono">
+                            5
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-white font-semibold text-xs block">Bảo mật (Privacy)</span>
+                            <p class="text-zinc-300 text-[11px] leading-relaxed font-light">Không tải các thông tin cá nhân hoặc mã nguồn dự án bảo mật lên các mô hình AI công cộng.</p>
+                        </div>
+                    </div>
+                    <div class="border border-zinc-900 p-4 rounded-xl bg-zinc-950/30 flex items-start space-x-3">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-fun-pink/10 border border-fun-pink/20 flex items-center justify-center text-fun-pink text-xs font-bold font-mono">
+                            6
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-white font-semibold text-xs block">Tuân thủ (Compliance)</span>
+                            <p class="text-zinc-300 text-[11px] leading-relaxed font-light">Tuân thủ nghiêm ngặt chính sách công nghệ của trường và quy định cụ thể của từng môn học.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="font-semibold text-white mt-4 text-xs sm:text-sm">Quy trình tự kiểm tra trước khi nộp bài (Self-Audit):</h5>
+                <div class="border border-fun-pink/15 p-3 rounded-xl bg-fun-pink-darker/5 text-xs text-zinc-400">
+                    <p class="font-mono text-fun-pink text-[10px] font-bold uppercase mb-1">Self-Audit Checklist</p>
+                    <p>&middot; Tôi có thấu hiểu 100% dòng code C++ sẽ nộp này không?</p>
+                    <p>&middot; Tôi đã ghi công và trích nguồn đầy đủ phần AI tham vấn chưa?</p>
+                    <p>&middot; Tôi đã thu hoạch được kiến thức thực tế mới sau phiên làm việc này chưa?</p>
                 </div>
             </div>
 

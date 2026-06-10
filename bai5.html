@@ -30,7 +30,22 @@
         }
     </script>
     <style>
-        body { background-color: #0a0a0f; }
+                body {
+            background: linear-gradient(180deg, #0a0a0f 0%, #0d0e16 35%, #10111d 70%, #0a0a0f 100%);
+            background-attachment: fixed;
+        }
+
+        /* Dotted Grid Pattern Overlay */
+        .bg-grid-pattern {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(rgba(236, 72, 153, 0.04) 1.2px, transparent 1.2px), 
+                radial-gradient(rgba(255, 255, 255, 0.015) 0.8px, transparent 0.8px);
+            background-size: 40px 40px, 20px 20px;
+            pointer-events: none;
+            z-index: -5;
+        }
         .letter-bounce { display: inline-block; transition: all 0.3s ease; }
         .letter-bounce:hover { color: #ec4899; transform: translateY(-5px); }
         .glass-card {
@@ -82,10 +97,78 @@
         <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
             <div class="space-y-4 text-xs sm:text-sm text-zinc-350 leading-relaxed font-light">
                 <h4 class="font-display font-bold text-white text-base">Quy trình phối hợp công cụ AI sáng tạo kỹ thuật số</h4>
-                <p><b>Ý tưởng sản phẩm:</b> Viết một bài blog ngắn truyền thông điệp về "Lợi ích của AI đối với sinh viên ngành Khoa học dữ liệu".</p>
-                <p><b>Quy trình thực hiện:</b> ChatGPT hỗ trợ lập dàn ý và phác thảo nội dung blog. Microsoft Designer (DALL-E 3) dựng hình ảnh 3D viễn tưởng minh họa. Canva AI phối hợp tinh chỉnh bố cục.</p>
-                
-                <h4 class="font-display font-bold text-white text-base pt-4 border-t border-zinc-900">Sản phẩm kỹ thuật số được trích xuất từ bài nguồn</h4>
+                <p><b>Đề tài bài viết:</b> "Lợi ích của AI đối với sinh viên ngành Khoa học dữ liệu (Lập trình, Phân tích dữ liệu, Dự báo xu hướng)".</p>
+                <p><b>Các bước thực hiện thực tế:</b></p>
+                <ul class="list-disc pl-5 space-y-2 text-zinc-400">
+                    <li><b>Bước 1 (ChatGPT - AI tạo văn bản):</b> Sử dụng Prompt chi tiết yêu cầu ChatGPT phác thảo bài blog 500 từ theo đúng bối cảnh và dàn ý để nhận về bản thảo thô.</li>
+                    <li><b>Bước 2 (Microsoft Designer - AI tạo ảnh):</b> Dùng Prompt mô tả chi tiết: <i>"Futuristic 3D style, a data science student working with glowing hologram charts, tech blue tone"</i> để DALL-E 3 xuất ra bức ảnh minh họa độc bản.</li>
+                    <li><b>Bước 3 (Canva AI - AI hỗ trợ thiết kế):</b> Nhập nội dung bài blog và ảnh minh họa, dùng tính năng Magic Design với câu lệnh thiết kế để xuất ra sản phẩm đồ họa hoàn thiện.</li>
+                </ul>
+
+                <h4 class="font-display font-bold text-white text-base pt-4 border-t border-zinc-900">Bảng so sánh và đánh giá các công cụ AI tạo sinh đã sử dụng</h4>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left font-sans text-xs border-collapse">
+                        <thead>
+                            <tr class="border-b border-zinc-800 text-zinc-400 font-semibold bg-zinc-950/60">
+                                <th class="p-3">Tiêu chí</th>
+                                <th class="p-3">ChatGPT (Văn bản)</th>
+                                <th class="p-3">Microsoft Designer (Ảnh)</th>
+                                <th class="p-3">Canva AI (Thiết kế)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-zinc-300">
+                            <tr class="border-b border-zinc-900/60 hover:bg-zinc-900/10">
+                                <td class="p-3 font-semibold text-white">Đầu vào (Input)</td>
+                                <td class="p-3 text-zinc-400">Ngôn ngữ tự nhiên (Văn bản)</td>
+                                <td class="p-3 text-zinc-400">Visual Prompt mô tả chi tiết</td>
+                                <td class="p-3 text-zinc-400">Nội dung thô + Ý tưởng phong cách</td>
+                            </tr>
+                            <tr class="border-b border-zinc-900/60 hover:bg-zinc-900/10">
+                                <td class="p-3 font-semibold text-white">Độ chính xác</td>
+                                <td class="p-3 text-zinc-400">Cao về cấu trúc học thuật, trung bình về dữ liệu thực tế.</td>
+                                <td class="p-3 text-zinc-400">Phụ thuộc hoàn toàn vào khả năng mô tả chi tiết của prompt.</td>
+                                <td class="p-3 text-zinc-400">Cao về bố cục hình ảnh, thấp về tùy chỉnh các tiểu tiết.</td>
+                            </tr>
+                            <tr class="border-b border-zinc-900/60 hover:bg-zinc-900/10">
+                                <td class="p-3 font-semibold text-white">Khả năng sáng tạo</td>
+                                <td class="p-3 text-zinc-400">Hỗ trợ mở rộng ý tưởng và định hình văn phong tốt.</td>
+                                <td class="p-3 text-zinc-400">Đột phá, tạo ra các hình ảnh nghệ thuật độc bản.</td>
+                                <td class="p-3 text-zinc-400">Tối ưu và lắp ráp tự động dựa trên thư viện mẫu có sẵn.</td>
+                            </tr>
+                            <tr class="border-b border-zinc-900/60 hover:bg-zinc-900/10">
+                                <td class="p-3 font-semibold text-white">Vai trò chính</td>
+                                <td class="p-3 text-fun-pink font-semibold">Lên kế hoạch & Viết bản thảo</td>
+                                <td class="p-3 text-fun-pink font-semibold">Tạo nguyên liệu minh họa</td>
+                                <td class="p-3 text-fun-pink font-semibold">Lắp ráp & Hoàn thiện layout</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="space-y-2 pt-2 text-zinc-400">
+                    <p><b>Đánh giá ưu/nhược điểm trong quy trình sáng tạo:</b></p>
+                    <p class="text-xs">&middot; <i>ChatGPT:</i> Giúp chuyển ý tưởng thô thành văn bản chuyên nghiệp rất nhanh; tuy nhiên dễ lặp từ và đưa số liệu giả định nếu không kiểm tra; thay đổi quy trình từ tự viết sang biên tập (tiết kiệm 70% thời gian).</p>
+                    <p class="text-xs">&middot; <i>Microsoft Designer:</i> Tạo ảnh đẹp, độc bản, tránh vi phạm tác quyền; tuy nhiên khó kiểm soát chữ viết trong ảnh (dễ lỗi chính tả) và cần thử lại nhiều lần; thay đổi từ tìm kiếm sang mô tả tư duy.</p>
+                    <p class="text-xs">&middot; <i>Canva AI:</i> Trình bày slide/ảnh cực nhanh thông qua Magic Design; tuy nhiên phụ thuộc vào template có sẵn và tính năng nâng cao yêu cầu tài khoản Pro.</p>
+                </div>
+
+                <h4 class="font-display font-bold text-white text-base pt-4 border-t border-zinc-900">Các vấn đề đạo đức khi ứng dụng AI tạo sinh</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                    <div class="border border-zinc-900 p-3.5 rounded-xl bg-zinc-950/30">
+                        <span class="text-white font-semibold text-xs block">Bản quyền & IP</span>
+                        <p class="text-zinc-500 text-[11px] mt-1">Dữ liệu huấn luyện của AI thu thập từ tác phẩm của các nghệ sĩ mà không xin phép. Cần ghi công (credit) rõ ràng khi sử dụng sản phẩm từ AI.</p>
+                    </div>
+                    <div class="border border-zinc-900 p-3.5 rounded-xl bg-zinc-950/30">
+                        <span class="text-white font-semibold text-xs block">Định kiến (Bias)</span>
+                        <p class="text-zinc-500 text-[11px] mt-1">Các thuật toán AI có thể vô tình lặp lại và phóng đại các định kiến về giới tính, sắc tộc có sẵn trong tập dữ liệu huấn luyện.</p>
+                    </div>
+                    <div class="border border-zinc-900 p-3.5 rounded-xl bg-zinc-950/30">
+                        <span class="text-white font-semibold text-xs block">Minh bạch (Transparency)</span>
+                        <p class="text-zinc-500 text-[11px] mt-1">Người xem có quyền biết phần nào của tác phẩm do AI làm. Việc mạo nhận sản phẩm AI là 100% sáng tạo con người là hành vi thiếu chính trực.</p>
+                    </div>
+                </div>
+
+                <h4 class="font-display font-bold text-white text-base pt-6 border-t border-zinc-900">Sản phẩm kỹ thuật số được trích xuất từ bài nguồn</h4>
                 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center pt-2">
                     <div class="rounded-xl overflow-hidden border border-zinc-850 bg-zinc-950 flex items-center justify-center relative group w-full">

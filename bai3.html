@@ -30,7 +30,22 @@
         }
     </script>
     <style>
-        body { background-color: #0a0a0f; }
+                body {
+            background: linear-gradient(180deg, #0a0a0f 0%, #0d0e16 35%, #10111d 70%, #0a0a0f 100%);
+            background-attachment: fixed;
+        }
+
+        /* Dotted Grid Pattern Overlay */
+        .bg-grid-pattern {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(rgba(236, 72, 153, 0.04) 1.2px, transparent 1.2px), 
+                radial-gradient(rgba(255, 255, 255, 0.015) 0.8px, transparent 0.8px);
+            background-size: 40px 40px, 20px 20px;
+            pointer-events: none;
+            z-index: -5;
+        }
         .letter-bounce { display: inline-block; transition: all 0.3s ease; }
         .letter-bounce:hover { color: #ec4899; transform: translateY(-5px); }
         .glass-card {
@@ -82,26 +97,127 @@
         <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
             <div class="space-y-4 text-xs sm:text-sm text-zinc-350 leading-relaxed font-light">
                 <h4 class="font-display font-bold text-white text-base">Học thuyết câu lệnh có cấu trúc (C-C-R-F)</h4>
-                <p>Để đạt hiệu quả tối ưu khi tương tác với LLMs, cần đảm bảo câu lệnh có cấu trúc rõ ràng: <b>Context</b> (Bối cảnh), <b>Constraints</b> (Ràng buộc đầu ra), <b>Role</b> (Đóng vai chuyên gia), và <b>Format</b> (Định dạng trình bày).</p>
-                
-                <h5 class="font-semibold text-white mt-4 text-xs sm:text-sm">Ví dụ thực tế: Tác vụ giải thích cơ chế Proof of Work (PoW) trong Blockchain</h5>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                    <div class="border border-zinc-850 p-4 rounded-xl bg-zinc-950/45 space-y-2">
-                        <span class="font-mono text-[9px] font-bold text-red-500 uppercase block">1. Phiên bản Prompt Cơ bản</span>
-                        <p class="font-mono text-[11px] text-zinc-400">"Proof of Work là gì?"</p>
-                        <div class="border-t border-zinc-900 pt-2 text-[11px] text-zinc-550 font-light">
-                            <b>Kết quả AI sinh ra:</b> "Proof of Work (PoW) là một thuật toán đồng thuận trong mạng lưới blockchain. Nó yêu cầu các thợ đào giải các bài toán hình học phức tạp..." -> <i>Nhược điểm: Quá học thuật, khô khan, học sinh không chuyên rất khó hình dung.</i>
+                <p>Để thiết kế một Prompt hiệu quả nhất cho các tác vụ học tập, cần đảm bảo 4 thành tố cốt lõi của nguyên tắc cấu trúc **C-C-R-F**:</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2">
+                    <div class="border border-zinc-850 p-3 rounded-xl bg-zinc-950/45 text-center">
+                        <span class="font-display font-bold text-fun-pink text-lg block">C</span>
+                        <span class="font-medium text-white text-xs block">Context</span>
+                        <span class="text-[10px] text-zinc-550 font-light block mt-1">Bối cảnh rõ ràng</span>
+                    </div>
+                    <div class="border border-zinc-850 p-3 rounded-xl bg-zinc-950/45 text-center">
+                        <span class="font-display font-bold text-fun-pink text-lg block">C</span>
+                        <span class="font-medium text-white text-xs block">Constraints</span>
+                        <span class="text-[10px] text-zinc-550 font-light block mt-1">Các ràng buộc, giới hạn</span>
+                    </div>
+                    <div class="border border-zinc-850 p-3 rounded-xl bg-zinc-950/45 text-center">
+                        <span class="font-display font-bold text-fun-pink text-lg block">R</span>
+                        <span class="font-medium text-white text-xs block">Role</span>
+                        <span class="text-[10px] text-zinc-550 font-light block mt-1">Đóng vai chuyên gia</span>
+                    </div>
+                    <div class="border border-zinc-850 p-3 rounded-xl bg-zinc-950/45 text-center">
+                        <span class="font-display font-bold text-fun-pink text-lg block">F</span>
+                        <span class="font-medium text-white text-xs block">Format</span>
+                        <span class="text-[10px] text-zinc-550 font-light block mt-1">Định dạng đầu ra</span>
+                    </div>
+                </div>
+
+                <h4 class="font-display font-bold text-white text-base pt-6 border-t border-zinc-900">Chi tiết thử nghiệm các tác vụ và phản hồi từ AI</h4>
+
+                <!-- Tác vụ 1 -->
+                <div class="space-y-3 pt-2">
+                    <h5 class="font-semibold text-white text-sm">Tác vụ 1: Tóm tắt bài báo khoa học "Climate Change and Food Security" (Tubiello et al.)</h5>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Basic -->
+                        <div class="border border-zinc-900 p-4 rounded-xl bg-zinc-950/30 space-y-2">
+                            <span class="font-mono text-[9px] font-bold text-zinc-500 uppercase block">1. Prompt Cơ bản</span>
+                            <p class="font-mono text-[10px] text-zinc-400">"Tóm tắt bài báo 'Climate Change and Food Security: Risks and Responses' cho tôi."</p>
+                            <div class="border-t border-zinc-900/60 pt-2 text-[10px] text-zinc-500 font-light">
+                                <b>Phản hồi AI:</b> Bài báo này thảo luận về cách biến đổi khí hậu ảnh hưởng đến hệ thống thực phẩm toàn cầu. Nó chỉ ra rằng nhiệt độ tăng và thiên tai làm giảm năng suất cây trồng... <i>(Nhận xét: Rất ngắn, thiếu thông tin cốt lõi).</i>
+                            </div>
+                        </div>
+                        <!-- Improved -->
+                        <div class="border border-zinc-800 p-4 rounded-xl bg-zinc-950/60 space-y-2">
+                            <span class="font-mono text-[9px] font-bold text-amber-500 uppercase block">2. Prompt Cải tiến</span>
+                            <p class="font-mono text-[10px] text-zinc-300">"Hãy tóm tắt bài báo khoa học về Biến đổi khí hậu và An ninh lương thực của Tubiello. Yêu cầu: Viết khoảng 300 chữ, chia làm 3 phần: Thực trạng, Rủi ro chính và Giải pháp đề xuất. Sử dụng ngôn ngữ học thuật."</p>
+                            <div class="border-t border-zinc-900/60 pt-2 text-[10px] text-zinc-400 font-light">
+                                <b>Phản hồi AI:</b> Chia rõ 3 phần: (1) Thực trạng: Biến đổi khí hậu làm thay đổi chu kỳ sinh trưởng... (2) Rủi ro: Thiên tai lũ lụt gây gián đoạn chuỗi cung ứng... (3) Giải pháp: Đầu tư vào giống chịu hạn... <i>(Nhận xét: Cấu trúc tốt hơn nhưng thiếu số liệu cụ thể).</i>
+                            </div>
+                        </div>
+                        <!-- Advanced -->
+                        <div class="border border-fun-pink/25 p-4 rounded-xl bg-fun-pink-darker/5 space-y-2 shadow-glow-pink/5">
+                            <span class="font-mono text-[9px] font-bold text-fun-pink uppercase block">3. Prompt Nâng cao</span>
+                            <p class="font-mono text-[10px] text-white">"Bạn là một chuyên gia phân tích chính sách của FAO. Hãy đọc và tóm tắt bài báo 'Climate Change and Food Security'. Quy trình: (1) Phân tích nhiệt độ & năng suất, (2) Rủi ro khu vực, (3) Chiến lược. Yêu cầu: Bullet points, trích dẫn ít nhất 2 con số dự báo đến 2050, ngôn ngữ chuyên nghiệp."</p>
+                            <div class="border-t border-zinc-900/60 pt-2 text-[10px] text-zinc-300 font-light">
+                                <b>Phản hồi AI:</b><br>
+                                * <b>Tác động năng suất:</b> Mỗi 1°C tăng thêm làm giảm sản lượng lúa mì toàn cầu khoảng 6%.<br>
+                                * <b>Dự báo 2050:</b> Sản lượng nông nghiệp tại các nước đang phát triển giảm 10-25% do mất cân bằng hệ sinh thái.<br>
+                                * <b>Chiến lược:</b> Chuyển đổi sang Nông nghiệp thông minh CSA và lập quỹ dự phòng khẩn cấp.
+                            </div>
                         </div>
                     </div>
-                    <div class="border border-fun-pink/25 p-4 rounded-xl bg-fun-pink-darker/5 space-y-2 shadow-glow-pink/5">
-                        <span class="font-mono text-[9px] font-bold text-fun-pink uppercase block">2. Phiên bản Prompt Nâng cao (C-C-R-F)</span>
-                        <p class="font-mono text-[11px] text-white">"Đóng vai giáo sư sư phạm, giải thích PoW bằng phương pháp ẩn dụ (analogies). Sử dụng Chain-of-thought: Định nghĩa -> Ẩn dụ -> Ví dụ -> Tóm tắt. Yêu cầu dễ hiểu."</p>
-                        <div class="border-t border-zinc-900 pt-2 text-[11px] text-zinc-300 font-light space-y-1">
-                            <b>Kết quả AI sinh ra:</b>
-                            <p><b>1. Định nghĩa:</b> PoW là cách chống gian lận bằng cách bắt máy tính giải đố tiêu tốn điện năng.</p>
-                            <p><b>2. Ẩn dụ (Vượt rào):</b> Giống như giải chạy marathon vượt 1000 rào cản vật lý. Kẻ gian lận không thể nói dối đã về đích nếu không tiêu hao calo/mồ hôi thật.</p>
-                            <p><b>3. Tóm tắt:</b> Dùng năng lượng thật để bảo vệ giá trị ảo.</p>
+                </div>
+
+                <!-- Tác vụ 2 -->
+                <div class="space-y-3 pt-6 border-t border-zinc-900/60">
+                    <h5 class="font-semibold text-white text-sm">Tác vụ 2: Giải thích khái niệm phức tạp ("Proof of Work trong Blockchain")</h5>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Basic -->
+                        <div class="border border-zinc-900 p-4 rounded-xl bg-zinc-950/30 space-y-2">
+                            <span class="font-mono text-[9px] font-bold text-zinc-500 uppercase block">1. Prompt Cơ bản</span>
+                            <p class="font-mono text-[10px] text-zinc-400">"Proof of Work là gì?"</p>
+                            <div class="border-t border-zinc-900/60 pt-2 text-[10px] text-zinc-500 font-light">
+                                <b>Phản hồi AI:</b> Proof of Work (PoW) là một thuật toán đồng thuận trong mạng lưới blockchain. Nó yêu cầu các thợ đào giải các bài toán hình học phức tạp để xác thực giao dịch... <i>(Nhận xét: Quá học thuật, khó hiểu cho người mới).</i>
+                            </div>
+                        </div>
+                        <!-- Improved -->
+                        <div class="border border-zinc-800 p-4 rounded-xl bg-zinc-950/60 space-y-2">
+                            <span class="font-mono text-[9px] font-bold text-amber-500 uppercase block">2. Prompt Cải tiến</span>
+                            <p class="font-mono text-[10px] text-zinc-300">"Giải thích Proof of Work cho một sinh viên không chuyên, kèm theo ví dụ minh họa cụ thể."</p>
+                            <div class="border-t border-zinc-900/60 pt-2 text-[10px] text-zinc-400 font-light">
+                                <b>Phản hồi AI:</b> Hãy tưởng tượng PoW giống như một cuộc thi giải đố. Để được quyền ghi chép sổ cái (blockchain), bạn phải là người đầu tiên giải được một câu đố cực khó. Giống như tìm một số may mắn giữa hàng tỷ số... <i>(Nhận xét: Trực quan, dễ tiếp cận).</i>
+                            </div>
+                        </div>
+                        <!-- Advanced -->
+                        <div class="border border-fun-pink/25 p-4 rounded-xl bg-fun-pink-darker/5 space-y-2 shadow-glow-pink/5">
+                            <span class="font-mono text-[9px] font-bold text-fun-pink uppercase block">3. Prompt Nâng cao</span>
+                            <p class="font-mono text-[10px] text-white">"Đóng vai giáo sư sư phạm, giải thích PoW bằng phương pháp ẩn dụ (analogies). Sử dụng Chain-of-thought: Định nghĩa -> Ẩn dụ -> Ví dụ thực tế -> Tóm tắt. Yêu cầu ngôn ngữ dễ hiểu nhưng chính xác kỹ thuật."</p>
+                            <div class="border-t border-zinc-900/60 pt-2 text-[10px] text-zinc-300 font-light">
+                                <b>Phản hồi AI:</b><br>
+                                1. <b>Ẩn dụ:</b> Giống như giải chạy vượt rào. Kẻ gian lận không thể nói dối đã về đích nếu không thực tế tiêu hao năng lượng chạy.<br>
+                                2. <b>Thực tế:</b> Thợ đào Bitcoin phải chạy máy tính tốn điện để tìm mã 'Hash' hợp lệ.<br>
+                                3. <b>Tóm tắt:</b> PoW là dùng 'năng lượng thật' để bảo vệ 'giá trị ảo'.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tác vụ 3 -->
+                <div class="space-y-3 pt-6 border-t border-zinc-900/60">
+                    <h5 class="font-semibold text-white text-sm">Tác vụ 3: Tạo bộ câu hỏi ôn tập ("Cách mạng Công nghiệp lần thứ nhất")</h5>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Basic -->
+                        <div class="border border-zinc-900 p-4 rounded-xl bg-zinc-950/30 space-y-2">
+                            <span class="font-mono text-[9px] font-bold text-zinc-500 uppercase block">1. Prompt Cơ bản</span>
+                            <p class="font-mono text-[10px] text-zinc-400">"Tạo câu hỏi ôn tập về Cách mạng Công nghiệp 1."</p>
+                            <div class="border-t border-zinc-900/60 pt-2 text-[10px] text-zinc-500 font-light">
+                                <b>Phản hồi AI:</b> Tạo ra 4 câu hỏi đơn giản, rời rạc, không kèm theo đáp án hay giải thích chi tiết.
+                            </div>
+                        </div>
+                        <!-- Improved -->
+                        <div class="border border-zinc-800 p-4 rounded-xl bg-zinc-950/60 space-y-2">
+                            <span class="font-mono text-[9px] font-bold text-amber-500 uppercase block">2. Prompt Cải tiến</span>
+                            <p class="font-mono text-[10px] text-zinc-300">"Tạo 3 câu hỏi trắc nghiệm và 1 câu hỏi tự luận về Cách mạng Công nghiệp 1, có kèm theo đáp án chi tiết."</p>
+                            <div class="border-t border-zinc-900/60 pt-2 text-[10px] text-zinc-400 font-light">
+                                <b>Phản hồi AI:</b> Tạo ra 3 câu trắc nghiệm chính xác (nước Anh khởi nguồn, vai trò động cơ hơi nước) kèm đáp án, gợi ý trả lời tự luận về sự hình thành giai cấp tư sản và vô sản.
+                            </div>
+                        </div>
+                        <!-- Advanced -->
+                        <div class="border border-fun-pink/25 p-4 rounded-xl bg-fun-pink-darker/5 space-y-2 shadow-glow-pink/5">
+                            <span class="font-mono text-[9px] font-bold text-fun-pink uppercase block">3. Prompt Nâng cao</span>
+                            <p class="font-mono text-[10px] text-white">"Sử dụng kỹ thuật Few-shot, dựa trên mẫu câu hỏi tư duy sau: [Câu hỏi: Tại sao...? Đáp án: Vì...]. Hãy tạo bộ 5 câu hỏi trắc nghiệm từ dễ đến khó. Mỗi câu phải giải thích tại sao các phương án sai lại không hợp lý."</p>
+                            <div class="border-t border-zinc-900/60 pt-2 text-[10px] text-zinc-300 font-light">
+                                <b>Phản hồi AI:</b> Bộ câu hỏi sâu sắc giải thích cặn kẽ vì sao các phương án nhiễu bị loại (ví dụ: vì sao động cơ hơi nước James Watt là bước ngoặt thay thế sức nước, loại bỏ phương án giá rẻ vì chi phí ban đầu cực kỳ đắt đỏ).
+                            </div>
                         </div>
                     </div>
                 </div>

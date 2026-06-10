@@ -30,7 +30,22 @@
         }
     </script>
     <style>
-        body { background-color: #0a0a0f; }
+                body {
+            background: linear-gradient(180deg, #0a0a0f 0%, #0d0e16 35%, #10111d 70%, #0a0a0f 100%);
+            background-attachment: fixed;
+        }
+
+        /* Dotted Grid Pattern Overlay */
+        .bg-grid-pattern {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(rgba(236, 72, 153, 0.04) 1.2px, transparent 1.2px), 
+                radial-gradient(rgba(255, 255, 255, 0.015) 0.8px, transparent 0.8px);
+            background-size: 40px 40px, 20px 20px;
+            pointer-events: none;
+            z-index: -5;
+        }
         .letter-bounce { display: inline-block; transition: all 0.3s ease; }
         .letter-bounce:hover { color: #ec4899; transform: translateY(-5px); }
         .glass-card {
@@ -81,61 +96,58 @@
         <!-- Main Card Details -->
         <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
             <div class="space-y-4 text-xs sm:text-sm text-zinc-350 leading-relaxed font-light">
-                <h4 class="font-display font-bold text-white text-base">Cấu trúc thư mục tối ưu & quy tắc đặt tên tệp</h4>
-                
-                <h5 class="font-semibold text-white mt-3 text-xs sm:text-sm">1. Cấu trúc thư mục tối ưu</h5>
-                <p>Cấu trúc thư mục được thiết lập phân cấp rõ ràng, giúp quản lý tệp tin dễ dàng, tránh tình trạng lộn xộn khi số lượng tài liệu tăng lên.</p>
-                
+                <h4 class="font-display font-bold text-white text-base">Yêu cầu cốt lõi của bài tập</h4>
+                <p>Thực hành các thao tác quản trị tệp tin và hệ thống cơ bản trên hệ điều hành Windows: sử dụng File Explorer, tổ chức cấu trúc thư mục phân cấp khoa học, đặt tên tệp tin theo quy chuẩn chuyên nghiệp, thực hiện các thao tác sao chép (Copy & Paste), di chuyển (Cut & Paste), xóa thường (Recycle Bin), xóa vĩnh viễn (Shift + Delete) và khôi phục tệp tin (Restore).</p>
+
+                <h4 class="font-display font-bold text-white text-base pt-4 border-t border-zinc-900">Chi tiết các bước thực hiện thao tác</h4>
+                <ul class="list-decimal pl-5 space-y-2.5 text-zinc-400">
+                    <li><b>Mở File Explorer:</b> Sử dụng tổ hợp phím tắt <code>Windows + E</code> hoặc nhấp chuột vào biểu tượng thư mục màu vàng trên thanh tác vụ (Taskbar).</li>
+                    <li><b>Truy cập phân vùng:</b> Ở cột điều hướng bên trái, truy cập vào <code>This PC</code>, sau đó nhấp đúp vào ổ đĩa không chứa hệ điều hành để lưu trữ dữ liệu (ổ <code>D:</code> hoặc <code>E:</code>).</li>
+                    <li><b>Tạo thư mục chính:</b> Tại ổ đĩa <code>D:</code>, nhấp chuột phải vào khoảng trống &rarr; chọn <code>New</code> &rarr; <code>Folder</code>. Đặt tên thư mục theo quy tắc viết không dấu, dùng dấu gạch dưới: <code>ThucHanh_NguyenPhuongLinh</code> và nhấn <code>Enter</code>.</li>
+                    <li><b>Tạo tệp văn bản:</b> Nhấp đúp mở thư mục vừa tạo, nhấp chuột phải vào khoảng trống &rarr; chọn <code>New</code> &rarr; <code>Text Document</code>. Đặt tên tệp ban đầu là <code>GhiChu.txt</code>.</li>
+                    <li><b>Đổi tên tệp:</b> Nhấp chuột phải vào tệp <code>GhiChu.txt</code> &rarr; chọn <code>Rename</code> (hoặc phím <code>F2</code>), đổi tên thành <code>GhiChuQuanTrong.txt</code> và nhấn <code>Enter</code>.</li>
+                    <li><b>Tạo thư mục con:</b> Nhấp chuột phải vào khoảng trống trong thư mục chính &rarr; chọn <code>New</code> &rarr; <code>Folder</code>. Đặt tên là <code>TaiLieu</code>.</li>
+                    <li><b>Sao chép tệp (Copy & Paste):</b> Nhấp chuột phải vào tệp <code>GhiChuQuanTrong.txt</code> ở thư mục chính &rarr; chọn <code>Copy</code> (hoặc <code>Ctrl + C</code>). Nhấp đúp mở thư mục con <code>TaiLieu</code>, nhấp chuột phải &rarr; chọn <code>Paste</code> (hoặc <code>Ctrl + V</code>) để tạo bản sao.</li>
+                    <li><b>Di chuyển tệp (Cut & Paste):</b> Quay lại thư mục chính, tạo một tệp tin văn bản mới đặt tên là <code>DiChuyen.txt</code>. Nhấp chuột phải vào tệp này &rarr; chọn <code>Cut</code> (hoặc <code>Ctrl + X</code>). Nhấp đúp mở thư mục con <code>TaiLieu</code> &rarr; chọn <code>Paste</code> (horarr; <code>Ctrl + V</code>). Tệp tin đã di chuyển hoàn toàn vào thư mục con và không còn ở thư mục cha.</li>
+                    <li><b>Xóa tệp tin thường:</b> Trong thư mục con <code>TaiLieu</code>, nhấp chuột phải vào tệp <code>GhiChuQuanTrong.txt</code> &rarr; chọn <code>Delete</code>. Tệp tin sẽ được đưa vào Thùng rác (<i>Recycle Bin</i>).</li>
+                    <li><b>Xóa vĩnh viễn:</b> Chọn tệp <code>DiChuyen.txt</code> trong thư mục <code>TaiLieu</code>, nhấn giữ phím <code>Shift</code> và nhấn <code>Delete</code>. Xác nhận bảng cảnh báo hiện ra để xóa tệp vĩnh viễn khỏi ổ đĩa mà không qua Thùng rác.</li>
+                    <li><b>Khôi phục từ Thùng rác:</b> Nhấp đúp vào biểu tượng <i>Recycle Bin</i> trên Desktop. Tìm tệp <code>GhiChuQuanTrong.txt</code> đã xóa, nhấp chuột phải vào tệp &rarr; chọn <code>Restore</code> để khôi phục tệp về thư mục con <code>TaiLieu</code>.</li>
+                </ul>
+
+                <h4 class="font-display font-bold text-white text-base pt-4 border-t border-zinc-900">Sơ đồ cấu trúc cây thư mục hoàn chỉnh</h4>
                 <!-- Mock Tree Box -->
-                <div class="bg-zinc-950 border border-zinc-850 p-4 rounded-xl font-mono text-xs text-zinc-450 space-y-2 select-none">
+                <div class="bg-zinc-950 border border-zinc-850 p-4 rounded-xl font-mono text-xs text-zinc-450 space-y-2 select-none mb-6">
                     <div class="flex items-center space-x-1.5 text-white">
                         <i class="fa-solid fa-folder-open text-amber-500"></i>
-                        <span>New Volume (D:)</span>
+                        <span>D:/ (Ổ đĩa dữ liệu học tập)</span>
                     </div>
                     <div class="pl-4 space-y-1 border-l border-zinc-800 ml-1.5">
                         <div class="flex items-center space-x-1.5 text-white">
                             <i class="fa-solid fa-folder-open text-amber-500"></i>
-                            <span>ThucHanh_NguyenPhuongLinh</span>
+                            <span>ThucHanh_NguyenPhuongLinh/</span>
                         </div>
                         <div class="pl-4 space-y-1 border-l border-zinc-800 ml-1.5">
-                            <div class="flex items-center space-x-1.5">
-                                <i class="fa-solid fa-folder text-amber-500"></i>
-                                <span class="font-medium text-white">TaiLieu</span>
-                            </div>
-                            <div class="pl-4 text-zinc-500 flex items-center space-x-1.5">
+                            <div class="flex items-center space-x-1.5 text-zinc-300">
                                 <i class="fa-regular fa-file-lines text-sky-500"></i>
-                                <span>GhiChuQuanTrong.txt (Đã sao chép)</span>
+                                <span>GhiChuQuanTrong.txt (Tệp văn bản gốc - Đã được khôi phục)</span>
                             </div>
-                            <div class="flex items-center space-x-1.5">
-                                <i class="fa-regular fa-file-lines text-sky-500"></i>
-                                <span>GhiChuQuanTrong.txt (Bản gốc)</span>
+                            <div class="flex items-center space-x-1.5 text-white">
+                                <i class="fa-solid fa-folder-open text-amber-500"></i>
+                                <span>TaiLieu/ (Thư mục con lưu trữ tài liệu)</span>
                             </div>
-                            <div class="flex items-center space-x-1.5 text-zinc-700 line-through">
-                                <i class="fa-regular fa-file-lines text-zinc-800"></i>
-                                <span>DiChuyen.txt (Đã xóa vĩnh viễn Shift+Delete)</span>
+                            <div class="pl-4 space-y-1 border-l border-zinc-800 ml-1.5">
+                                <div class="flex items-center space-x-1.5 text-zinc-300">
+                                    <i class="fa-regular fa-file-lines text-sky-500"></i>
+                                    <span>GhiChuQuanTrong.txt (Bản sao chép - Copy)</span>
+                                </div>
+                                <div class="flex items-center space-x-1.5 text-zinc-600 line-through">
+                                    <i class="fa-regular fa-file-lines text-zinc-700"></i>
+                                    <span>DiChuyen.txt (Đã xóa vĩnh viễn - Không còn tồn tại trên ổ đĩa)</span>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <h5 class="font-semibold text-white mt-4 text-xs sm:text-sm">2. Quy tắc đặt tên tệp và thư mục</h5>
-                <p>Để đảm bảo tính nhất quán và dễ dàng tìm kiếm, quy tắc đặt tên sau đây được áp dụng xuyên suốt:</p>
-                <ul class="list-disc pl-5 space-y-2 text-zinc-400">
-                    <li><b>Không sử dụng dấu tiếng Việt:</b> Tránh lỗi font và đảm bảo tính tương thích trên mọi hệ điều hành (Ví dụ: <code>ThucHanh_NguyenPhuongLinh</code>).</li>
-                    <li><b>Không dùng khoảng trắng:</b> Sử dụng dấu gạch dưới (_) hoặc viết hoa chữ cái đầu (PascalCase) để phân cách các từ (Ví dụ: <code>GhiChuQuanTrong.txt</code>).</li>
-                    <li><b>Ngắn gọn, phản ánh đúng nội dung:</b> Tên tệp phải mô tả ngay được nội dung bên trong mà không cần mở tệp ra.</li>
-                </ul>
-
-                <h4 class="font-display font-bold text-white text-base pt-4 border-t border-zinc-900">Các bước thực hành thao tác trên thư mục và tệp tin</h4>
-                <ul class="list-decimal pl-5 space-y-2.5 text-zinc-400">
-                    <li><b>Mở File Explorer & truy cập ổ đĩa:</b> Nhấn tổ hợp phím Windows + E, truy cập ổ D:.</li>
-                    <li><b>Tạo thư mục mới:</b> Nhấp chuột phải -> New -> Folder. Đặt tên <code>ThucHanh_NguyenPhuongLinh</code>.</li>
-                    <li><b>Tạo tệp tin văn bản:</b> Click chuột phải -> New -> Text Document. Đặt tên là <code>GhiChu.txt</code>.</li>
-                    <li><b>Đổi tên tệp:</b> Nhấp chuột phải vào tệp -> Rename. Đổi thành <code>GhiChuQuanTrong.txt</code>.</li>
-                    <li><b>Tạo thư mục con:</b> Trong thư mục chính, tạo thư mục con <code>TaiLieu</code>.</li>
-                    <li><b>Sao chép tệp tin (Copy & Paste):</b> Copy tệp <code>GhiChuQuanTrong.txt</code> dán vào thư mục <code>TaiLieu</code>.</li>
-                    <li><b>Di chuyển tệp (Cut & Paste) & Xóa vĩnh viễn:</b> Tạo tệp <code>DiChuyen.txt</code>, di chuyển vào <code>TaiLieu</code>, sau đó nhấn tổ hợp phím <code>Shift + Delete</code> để xóa vĩnh viễn khỏi ổ đĩa.</li>
-                </ul>
 
                 <!-- Gallery Section -->
                 <div class="mt-8 pt-6 border-t border-zinc-900 space-y-4">
